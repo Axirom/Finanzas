@@ -2,15 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Finanzas">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="metaThemeColor" content="#080b14">
-<title>Finanzas v5</title>
-<!-- Fuentes empaquetadas en la app (funcionan sin conexión). Si falta fonts/fonts.css se usa la fuente del sistema. -->
+<title>Finanzas</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -45,7 +41,6 @@
 html, body {
   height: 100%;
   overflow: hidden;
-  overscroll-behavior: none;
 }
 
 body {
@@ -58,10 +53,6 @@ body {
   position: relative;
   overflow: hidden;
   height: 100vh;
-  height: 100dvh;
-  overscroll-behavior: none;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
 }
 
 /* Aurora gradient background */
@@ -288,7 +279,6 @@ body.theme-jade::before {
   display: none;
   flex-direction: column;
   height: 100vh;
-  height: 100dvh;
   overflow: hidden;
   position: relative;
   z-index: 1;
@@ -340,7 +330,6 @@ body.theme-jade::before {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
   padding: 52px 16px 100px;
   background: transparent;
 }
@@ -2062,14 +2051,6 @@ body.theme-jade::before {
   background: rgba(255,255,255,0.055); border-radius: var(--radius);
   border: 1px dashed var(--border);
 }
-
-/* ===================== ANDROID / CAPACITOR ===================== */
-/* En la app nativa la barra de estado y de gestos las gestiona Android (el WebView ya queda
-   dentro de las zonas seguras), así que se quita el hueco extra pensado para el notch de iOS. */
-body.is-native .top-nav { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
-body.is-native .bottom-nav { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-body.is-native { -webkit-user-select: none; user-select: none; }
-body.is-native input, body.is-native textarea { -webkit-user-select: text; user-select: text; }
 
 /* ===================== CONFIRM DIALOG ===================== */
 .confirm-overlay {
@@ -13110,7 +13091,9 @@ function stepForPeriod(period) {
   return 'month';
 }
 
-function getPortfolioValueAt(dateStr) {
+// beforeFlows = true -> holdings just BEFORE that day's buys / sells / transfers (used by the TWR so that the
+// units already held are valued at the day's NAV, instead of subtracting the purchase price of the new units).
+function getPortfolioValueAt(dateStr, beforeFlows) {
   // Sum value of each currently active (filter+toggle) position at a given date using priceHistory
   ensureInvestments();
   return getActiveInvestments().reduce((total, inv) => {
@@ -13118,12 +13101,19 @@ function getPortfolioValueAt(dateStr) {
     const prices = (inv.priceHistory || [])
       .filter(h => h.date <= dateStr)
       .sort((a, b) => b.date.localeCompare(a.date));
-    if (!prices.length) return total;
-    const price = prices[0].price;
+    let price;
+    if (prices.length) price = prices[0].price;
+    else {
+      // No NAV recorded yet: fall back to the latest transaction price on or before that date
+      const known = (inv.movements || []).filter(m => (m.type === 'buy' || m.type === 'sell') && m.price > 0 && m.date <= dateStr)
+        .sort((a, b) => b.date.localeCompare(a.date));
+      if (!known.length) return total;
+      price = known[0].price;
+    }
 
     // Reconstruct units at that date by undoing movements that happened after dateStr
     let units = inv.units;
-    (inv.movements || []).filter(m => m.date > dateStr).forEach(m => {
+    (inv.movements || []).filter(m => beforeFlows ? m.date >= dateStr : m.date > dateStr).forEach(m => {
       if (m.type === 'sell' || m.type === 'transfer_out') units += m.units;
       if (m.type === 'buy'  || m.type === 'transfer_in')  units -= m.units;
     });
@@ -13195,8 +13185,8 @@ function calcTWR(startDate) {
     });
     const v1 = getPortfolioValueAt(t1);
 
-    // Value just before the buys/sells at t1
-    const vBeforeFlows = v1 - cf1;
+    // Value just before the buys/sells at t1: units already held, valued at t1's NAV
+    const vBeforeFlows = getPortfolioValueAt(t1, true);
     if (v0 <= 0 || vBeforeFlows < 0) continue;
 
     const r = (vBeforeFlows + div1) / v0 - 1;
@@ -13801,7 +13791,6 @@ function applyTheme(theme, silent) {
   if (theme !== 'aurora') document.body.classList.add('theme-' + theme);
   localStorage.setItem('finanzas_theme', theme);
   updateThemeButtons(theme);
-  updateThemeColorMeta(theme);
   // Regenerate all charts with new palette
   if (typeof renderGlobalPatrimonyChart === 'function') renderGlobalPatrimonyChart();
   if (typeof renderInvestCharts === 'function') renderInvestCharts();
@@ -13810,14 +13799,6 @@ function applyTheme(theme, silent) {
     if (state.activeProfiles?.miri)  renderCharts('miri');
   }
   if (!silent) showToast('Información guardada ✓', 'success');
-}
-
-// Android Chrome tints the address/status bar with this color
-const THEME_BG_COLORS = { aurora: '#080b14', obsidian: '#0a0a0a', ember: '#0c0a08', jade: '#060d0a' };
-function updateThemeColorMeta(theme) {
-  const meta = document.getElementById('metaThemeColor');
-  if (meta) meta.setAttribute('content', THEME_BG_COLORS[theme] || THEME_BG_COLORS.aurora);
-  if (typeof nativeStatusBar === 'function') nativeStatusBar(THEME_BG_COLORS[theme] || THEME_BG_COLORS.aurora);
 }
 
 function updateThemeButtons(active) {
@@ -13830,8 +13811,6 @@ function updateThemeButtons(active) {
 (function() {
   const saved = localStorage.getItem('finanzas_theme') || 'aurora';
   if (saved !== 'aurora') document.body.classList.add('theme-' + saved);
-  const meta = document.getElementById('metaThemeColor');
-  if (meta) meta.setAttribute('content', THEME_BG_COLORS[saved] || THEME_BG_COLORS.aurora);
 })();
 
 // ===================== SETTINGS =====================
@@ -14419,8 +14398,6 @@ function exportBackup() {
   const date = new Date().toISOString().split('T')[0];
   const fileName = `finanzas-backup-${date}.json`;
 
-  if (IS_NATIVE) { shareNative(fileName, utf8ToBase64(json), 'Backup Finanzas', 'Backup listo para guardar ✓'); return; }
-
   // Try Web Share API (works best on iOS Safari)
   try {
     if (typeof navigator.share === 'function') {
@@ -14486,8 +14463,6 @@ function exportProfileBackup(person) {
   const json     = JSON.stringify(wrapped, null, 2);
   const date     = new Date().toISOString().split('T')[0];
   const fileName = `finanzas-perfil-${name.toLowerCase()}-${date}.json`;
-
-  if (IS_NATIVE) { shareNative(fileName, utf8ToBase64(json), `Perfil ${name}`, 'Perfil exportado ✓'); return; }
 
   try {
     if (typeof navigator.share === 'function') {
@@ -15305,8 +15280,6 @@ function exportExcel() {
   const wbOut    = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
   const blob     = new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const file     = new File([blob], fileName, { type: blob.type });
-
-  if (IS_NATIVE) { shareNative(fileName, bytesToBase64(new Uint8Array(wbOut)), 'Finanzas Excel', 'Excel listo para guardar ✓'); return; }
 
   if (typeof navigator.share === 'function') {
     let canShare = false;
@@ -16874,117 +16847,12 @@ function closeModalOutside(e, id) {
   if (e.target === document.getElementById(id)) closeModal(id);
 }
 
-// ===================== BOTÓN ATRÁS DE ANDROID =====================
-// En Android (físico o gesto) "atrás" navega el historial del navegador por
-// defecto, lo que cerraría/saldría de la app con un modal abierto. Aquí se
-// intercepta: cada vez que se abre un modal se añade una entrada de historial
-// "fantasma" (misma URL); al pulsar atrás, en vez de salir, se cierra el modal.
-// Detecta apertura/cierre observando la clase "open" en cualquier overlay,
-// así funciona con los 40+ modales existentes sin tocar cada uno.
-(function () {
-  let openStack = [];      // ids de modales abiertos, en orden de apertura
-  let suppressPop = false; // evita bucles al cerrar mediante history.back() propio
-
-  function currentlyOpenIds() {
-    return Array.from(document.querySelectorAll('.modal-overlay.open, #confirmOverlay.open'))
-      .map(el => el.id)
-      .filter(Boolean);
-  }
-
-  function syncStack() {
-    const nowOpen = currentlyOpenIds();
-
-    // Nuevos modales abiertos -> empujar marcador de historial
-    nowOpen.forEach(id => {
-      if (!openStack.includes(id)) {
-        openStack.push(id);
-        history.pushState({ appModal: id }, '', location.href);
-      }
-    });
-
-    // Modales cerrados (por X, overlay, o código) -> consumir su marcador
-    openStack = openStack.filter(id => {
-      if (nowOpen.includes(id)) return true;
-      if (history.state && history.state.appModal === id) {
-        suppressPop = true;
-        history.back();
-        setTimeout(() => { suppressPop = false; }, 0);
-      }
-      return false;
-    });
-  }
-
-  window.addEventListener('popstate', () => {
-    if (suppressPop) return; // provocado por nuestro propio history.back()
-    if (openStack.length > 0) {
-      const topId = openStack.pop();
-      const el = document.getElementById(topId);
-      if (el) el.classList.remove('open');
-    }
-    // Si no hay modal abierto, se deja el comportamiento normal (salir/atrás real)
-  });
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const observer = new MutationObserver(muts => {
-      if (muts.some(m => m.attributeName === 'class')) syncStack();
-    });
-    document.querySelectorAll('.modal-overlay, #confirmOverlay').forEach(el => {
-      observer.observe(el, { attributes: true, attributeFilter: ['class'] });
-    });
-  });
-})();
-
 // ===================== TOAST =====================
 function showToast(msg, type = '', duration = 2500) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show ' + type;
   setTimeout(() => t.className = 'toast', duration);
-}
-
-// ===================== ANDROID / CAPACITOR BRIDGE =====================
-// Dentro del APK (WebView) no existen navigator.share con ficheros, window.open ni las descargas <a download>,
-// así que las copias de seguridad y el Excel se guardan en caché y se comparten con la hoja nativa de Android
-// (plugins @capacitor/filesystem y @capacitor/share). En el navegador todo sigue funcionando como antes.
-const IS_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
-function nativePlugin(name) {
-  return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) || null;
-}
-function utf8ToBase64(str) {
-  return bytesToBase64(new TextEncoder().encode(str));
-}
-function bytesToBase64(bytes) {
-  let bin = '';
-  const CHUNK = 0x8000;
-  for (let i = 0; i < bytes.length; i += CHUNK) {
-    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
-  }
-  return btoa(bin);
-}
-async function shareNative(fileName, base64Data, title, okMsg) {
-  const FS = nativePlugin('Filesystem'), SH = nativePlugin('Share');
-  if (!FS || !SH) { showToast('Faltan los plugins de compartir en la app', 'error'); return; }
-  try {
-    const saved = await FS.writeFile({ path: fileName, data: base64Data, directory: 'CACHE' });
-    await SH.share({ title, dialogTitle: title, files: [saved.uri] });
-    showToast(okMsg, 'success');
-  } catch (e) {
-    const msg = String((e && (e.message || e)) || '');
-    if (/cancel/i.test(msg)) showToast('Compartir cancelado', '');
-    else showToast('No se pudo exportar: ' + msg.slice(0, 60), 'error');
-  }
-}
-function nativeStatusBar(color) {
-  const SB = IS_NATIVE && nativePlugin('StatusBar');
-  if (!SB) return;
-  try {
-    SB.setStyle({ style: 'DARK' });                 // iconos claros sobre fondo oscuro
-    if (color) SB.setBackgroundColor({ color });
-  } catch (e) {}
-}
-if (IS_NATIVE) {
-  document.body.classList.add('is-native');
-  nativeStatusBar(THEME_BG_COLORS[localStorage.getItem('finanzas_theme') || 'aurora']);
 }
 
 // ===================== INIT =====================
