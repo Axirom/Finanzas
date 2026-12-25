@@ -23,6 +23,8 @@
   --muted2: rgba(140,155,195,0.45);
   --mario: #60c8f5;
   --miri: #f472b6;
+  --mario-rgb: 96,200,245;
+  --miri-rgb: 244,114,182;
   --invest: #34d399;
   --global: #fbbf24;
   --common: #a78bfa;
@@ -87,6 +89,8 @@ body.theme-obsidian {
   --muted2: rgba(170,170,170,0.35);
   --mario: #e2e8f0;
   --miri: #94a3b8;
+  --mario-rgb: 226,232,240;
+  --miri-rgb: 148,163,184;
   --invest: #cbd5e1;
   --global: #f8fafc;
   --common: #cbd5e1;
@@ -119,6 +123,8 @@ body.theme-ember {
   --muted2: rgba(200,165,110,0.4);
   --mario: #fb923c;
   --miri: #fbbf24;
+  --mario-rgb: 251,146,60;
+  --miri-rgb: 251,191,36;
   --invest: #a3e635;
   --global: #f59e0b;
   --common: #d97706;
@@ -151,6 +157,8 @@ body.theme-jade {
   --muted2: rgba(130,185,155,0.4);
   --mario: #4ade80;
   --miri: #a78bfa;
+  --mario-rgb: 74,222,128;
+  --miri-rgb: 167,139,250;
   --invest: #22d3ee;
   --global: #fbbf24;
   --common: #34d399;
@@ -319,8 +327,8 @@ body.theme-jade::before {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-.section-tab.active-mario { background: rgba(126,184,247,0.15); border-color: var(--mario); color: var(--mario); }
-.section-tab.active-miri { background: rgba(247,168,196,0.15); border-color: var(--miri); color: var(--miri); }
+.section-tab.active-mario { background: rgba(var(--mario-rgb),0.15); border-color: var(--mario); color: var(--mario); }
+.section-tab.active-miri { background: rgba(var(--miri-rgb),0.15); border-color: var(--miri); color: var(--miri); }
 .section-tab.active-invest { background: rgba(168,247,200,0.15); border-color: var(--invest); color: var(--invest); }
 .section-tab.active-global { background: rgba(247,217,120,0.15); border-color: var(--global); color: var(--global); }
 
@@ -1093,14 +1101,22 @@ body.theme-jade::before {
   transition: all 0.2s;
 }
 
+.pc-block { margin-bottom:14px; }
+.pc-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:13px; font-weight:600; }
+.pc-swatches { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.pc-sw { width:28px; height:28px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; box-shadow:0 0 0 1px rgba(255,255,255,.15); }
+.pc-sw.sel { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,.35); }
+.pc-free { width:34px; height:30px; padding:0; border:none; background:none; cursor:pointer; }
+.pc-reset { font-size:11px; padding:4px 10px; border-radius:8px; border:1px solid var(--border,rgba(255,255,255,.2)); background:transparent; color:var(--muted,#aaa); cursor:pointer; }
+.pc-warn { font-size:12px; color:#fbbf24; margin:4px 0 12px; }
 .person-btn.active-mario {
-  background: rgba(126,184,247,0.12);
+  background: rgba(var(--mario-rgb),0.12);
   border-color: var(--mario);
   color: var(--mario);
 }
 
 .person-btn.active-miri {
-  background: rgba(247,168,196,0.12);
+  background: rgba(var(--miri-rgb),0.12);
   border-color: var(--miri);
   color: var(--miri);
 }
@@ -1747,7 +1763,7 @@ body.theme-jade::before {
   border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;
   flex-shrink: 0; margin-left: 8px;
 }
-.position-type-badge.index  { background: rgba(126,184,247,0.15); color: var(--mario); }
+.position-type-badge.index  { background: rgba(var(--mario-rgb),0.15); color: var(--mario); }
 .position-type-badge.active { background: rgba(168,247,200,0.15); color: var(--invest); }
 .position-type-badge.crypto { background: rgba(247,217,120,0.15); color: var(--global); }
 .position-type-badge.etf    { background: rgba(196,168,247,0.15); color: #c4a8f7; }
@@ -1756,8 +1772,8 @@ body.theme-jade::before {
   font-size: 10px; font-weight: 600; padding: 3px 8px;
   border-radius: 6px; flex-shrink: 0; margin-left: 6px; cursor: pointer;
 }
-.position-owner-badge.mario  { background: rgba(126,184,247,0.15); color: var(--mario); }
-.position-owner-badge.miri   { background: rgba(244,114,182,0.15); color: var(--miri); }
+.position-owner-badge.mario  { background: rgba(var(--mario-rgb),0.15); color: var(--mario); }
+.position-owner-badge.miri   { background: rgba(var(--miri-rgb),0.15); color: var(--miri); }
 .position-owner-badge.common { background: rgba(251,191,36,0.15);  color: var(--global); }
 .position-toggle-switch {
   flex-shrink: 0; margin-left: 6px; width: 38px; height: 22px; border-radius: 20px;
@@ -2116,7 +2132,7 @@ body.theme-jade::before {
 }
 .debt-card-type.loan { background: rgba(247,217,120,0.15); color: var(--global); }
 .debt-card-type.mortgage { background: rgba(167,139,250,0.15); color: var(--common); }
-.debt-card-type.other { background: rgba(126,184,247,0.15); color: var(--mario); }
+.debt-card-type.other { background: rgba(var(--mario-rgb),0.15); color: var(--mario); }
 .mortgage-phase-badge {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 11px; font-weight: 600; padding: 4px 10px;
@@ -2305,6 +2321,7 @@ body.values-hidden #inv-period-end-val,
 body.values-hidden #inv-period-diff,
 body.values-hidden #inv-period-div,
 body.values-hidden .asim-val,
+body.values-hidden .gc-val,
 body.values-hidden .lsim-val,
 body.values-hidden .gd-sub,
 body.values-hidden .invest-stat-value,
@@ -2335,6 +2352,7 @@ body:not(.values-hidden) #inv-period-end-val,
 body:not(.values-hidden) #inv-period-diff,
 body:not(.values-hidden) #inv-period-div,
 body:not(.values-hidden) .asim-val,
+body:not(.values-hidden) .gc-val,
 body:not(.values-hidden) .lsim-val,
 body:not(.values-hidden) .gd-sub,
 body:not(.values-hidden) .invest-stat-value,
@@ -3029,6 +3047,8 @@ body:not(.values-hidden) .account-rate-inline {
           <div class="carousel-dots" style="margin-left:auto;">
             <span class="carousel-dot active" id="global-dot-0" onclick="goGlobalSlide(0)"></span>
             <span class="carousel-dot" id="global-dot-1" onclick="goGlobalSlide(1)"></span>
+            <span class="carousel-dot" id="global-dot-2" onclick="goGlobalSlide(2)"></span>
+            <span class="carousel-dot" id="global-dot-3" onclick="goGlobalSlide(3)"></span>
           </div>
         </div>
         <div class="carousel-track-outer" id="global-carousel-outer"><div class="carousel-track" id="global-carousel-track"><div class="carousel-slide">
@@ -3043,19 +3063,47 @@ body:not(.values-hidden) .account-rate-inline {
           <div class="chart-wrap" id="global-line-wrap" style="height:340px;"><canvas id="global-chart-line"></canvas></div>
           <div id="global-line-note" style="text-align:center;font-size:10px;color:var(--muted);margin-top:8px;"></div>
         </div>
+        <div class="carousel-slide">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="month-picker-year-btn" onclick="changeGcYear(-1)" style="width:28px;height:28px;font-size:15px;">‹</button>
+              <span id="gc-exp-year-label" style="font-size:13px;font-weight:600;color:var(--accent);min-width:38px;text-align:center;"></span>
+              <button class="month-picker-year-btn" onclick="changeGcYear(1)" id="gc-exp-year-next" style="width:28px;height:28px;font-size:15px;">›</button>
+            </div>
+            <div id="gc-exp-total-slot"></div>
+          </div>
+          <div id="gc-exp-h1" style="display:flex;gap:5px;margin-bottom:5px;justify-content:flex-start;"></div>
+          <div id="gc-exp-h2" style="display:flex;gap:5px;margin-bottom:12px;justify-content:flex-end;"></div>
+          <div id="gc-exp-msg" style="display:none;text-align:center;padding:30px;color:var(--muted);font-size:12px;"></div>
+          <div id="gc-exp-wrap" style="display:flex;align-items:center;gap:14px;"><div style="position:relative;width:140px;height:140px;flex-shrink:0;"><canvas id="gc-exp-canvas"></canvas></div><div id="gc-exp-legend" style="display:flex;flex-direction:column;gap:9px;flex:1;min-width:0;"></div></div>
+        </div>
+        <div class="carousel-slide">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="month-picker-year-btn" onclick="changeGcYear(-1)" style="width:28px;height:28px;font-size:15px;">‹</button>
+              <span id="gc-inc-year-label" style="font-size:13px;font-weight:600;color:var(--accent);min-width:38px;text-align:center;"></span>
+              <button class="month-picker-year-btn" onclick="changeGcYear(1)" id="gc-inc-year-next" style="width:28px;height:28px;font-size:15px;">›</button>
+            </div>
+            <div id="gc-inc-total-slot"></div>
+          </div>
+          <div id="gc-inc-h1" style="display:flex;gap:5px;margin-bottom:5px;justify-content:flex-start;"></div>
+          <div id="gc-inc-h2" style="display:flex;gap:5px;margin-bottom:12px;justify-content:flex-end;"></div>
+          <div id="gc-inc-msg" style="display:none;text-align:center;padding:30px;color:var(--muted);font-size:12px;"></div>
+          <div id="gc-inc-wrap" style="display:flex;align-items:center;gap:14px;"><div style="position:relative;width:140px;height:140px;flex-shrink:0;"><canvas id="gc-inc-canvas"></canvas></div><div id="gc-inc-legend" style="display:flex;flex-direction:column;gap:9px;flex:1;min-width:0;"></div></div>
+        </div>
         </div></div>
       </div>
 
       <div class="global-cards">
         <div class="global-card">
-          <div class="global-card-icon" style="background:rgba(96,200,245,0.12)">👤</div>
+          <div class="global-card-icon" style="background:rgba(var(--mario-rgb),0.12)">👤</div>
           <div class="global-card-info">
             <div class="global-card-label">Mario</div>
             <div class="global-card-amount" style="color:var(--mario)" id="global-mario">€0,00</div>
           </div>
         </div>
         <div class="global-card">
-          <div class="global-card-icon" style="background:rgba(244,114,182,0.12)">👤</div>
+          <div class="global-card-icon" style="background:rgba(var(--miri-rgb),0.12)">👤</div>
           <div class="global-card-info">
             <div class="global-card-label">Miri</div>
             <div class="global-card-amount" style="color:var(--miri)" id="global-miri">€0,00</div>
@@ -3154,8 +3202,21 @@ body:not(.values-hidden) .account-rate-inline {
         <option value="">Todas las personas</option>
         <option value="mario" data-person="mario">Mario</option>
         <option value="miri" data-person="miri">Miri</option>
+        <option value="common">Común</option>
       </select>
     </div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <select class="form-select" id="gs-cat-filter" onchange="renderGlobalSearchResults()" style="flex:1;min-width:0;font-size:12px;padding:6px 10px;">
+        <option value="">Todas las categorías</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
+      <input class="form-input" id="gs-date-from" type="date" oninput="renderGlobalSearchResults()" style="flex:1;min-width:0;margin:0;font-size:12px;padding:8px 10px;">
+      <span style="color:var(--muted);font-size:12px;">–</span>
+      <input class="form-input" id="gs-date-to" type="date" oninput="renderGlobalSearchResults()" style="flex:1;min-width:0;margin:0;font-size:12px;padding:8px 10px;">
+      <button onclick="resetGlobalSearchFilters()" title="Limpiar filtros" style="background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:12px;padding:7px 10px;cursor:pointer;white-space:nowrap;">Limpiar</button>
+    </div>
+    <div id="global-search-summary" style="font-size:11px;color:var(--muted);margin-bottom:8px;display:none;"></div>
     <div id="global-search-results" style="overflow-y:auto;flex:1;min-height:0;"></div>
   </div>
 </div>
@@ -4332,6 +4393,9 @@ body:not(.values-hidden) .account-rate-inline {
       <button class="btn-submit" style="margin-bottom:20px;" onclick="saveNames()">Guardar nombres</button>
     </div>
 
+    <div class="settings-section-title">Colores de perfil</div>
+    <div id="settings-colors-section" style="margin-bottom:20px;"></div>
+
     <div class="settings-section-title" style="margin-top:4px;">Perfiles</div>
     <div id="settings-profiles-section" style="margin-bottom:20px;"></div>
 
@@ -5146,6 +5210,7 @@ body:not(.values-hidden) .account-rate-inline {
       <div id="lsim-detail"></div>
       <div id="lsim-afford"></div>
       <div id="lsim-years-table"></div>
+      <button class="btn-secondary" id="lsim-export-btn" style="margin-top:12px;width:100%;" onclick="lsimExportExcel()">📥 Exportar a Excel</button>
       <div class="asim-section">Crear deuda con la oferta seleccionada</div>
       <div class="form-group"><label class="form-label">Nombre de la deuda</label><input class="form-input" id="lsim-debtname" type="text"></div>
       <button class="btn-primary" id="lsim-create-btn" onclick="lsimCreateDebt()">Crear deuda</button>
@@ -5587,6 +5652,8 @@ function migrateState(parsed) {
   if (!parsed.names) parsed.names = { mario: 'Mario', miri: 'Miri' };
   if (!parsed.names.mario) parsed.names.mario = 'Mario';
   if (!parsed.names.miri)  parsed.names.miri  = 'Miri';
+  if (!parsed.profileColors || typeof parsed.profileColors !== 'object') parsed.profileColors = { mario: null, miri: null };
+  ['mario','miri'].forEach(p => { if (!/^#[0-9a-f]{6}$/i.test(parsed.profileColors[p] || '')) parsed.profileColors[p] = null; });
   if (!parsed.goals) parsed.goals = defaults.goals;
   if (!Array.isArray(parsed.accounts.common)) parsed.accounts.common = [];
   if (!parsed.categories) parsed.categories = defaults.categories;
@@ -5858,6 +5925,12 @@ function getAccountName(accountId) {
   return meta ? meta.acc.name : '—';
 }
 
+// "Nombre cuenta (Perfil)": distingue cuentas con el mismo nombre/banco de distintos perfiles (o la común)
+function getAccountLabel(accountId) {
+  const meta = getAccountMeta(accountId);
+  return meta ? `${meta.acc.name} (${meta.ownerLabel})` : '—';
+}
+
 function getAccountColor(accountId) {
   const meta = getAccountMeta(accountId);
   return meta ? meta.acc.color : 'var(--muted)';
@@ -5871,28 +5944,58 @@ function getAccountDisplayName(accountId, isTransfer = false) {
 }
 
 // ===================== BÚSQUEDA GLOBAL =====================
+// Short date used in several lists (a local copy inside the movement detail screen shadows it with the same format)
+function fmtD2(d) {
+  return new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+// Lower-case and strip accents so "nomina" finds "Nómina"
+function gsNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+function gsFillCategories() {
+  const sel = document.getElementById('gs-cat-filter');
+  const cats = new Set([...(DEFAULT_CATEGORIES.income || []), ...(DEFAULT_CATEGORIES.expense || [])]);
+  if (state.categories) ['income', 'expense'].forEach(k => (state.categories[k] || []).forEach(c => cats.add(c)));
+  (state.transactions || []).forEach(t => { if (t.category) cats.add(t.category); });
+  sel.innerHTML = '<option value="">Todas las categorías</option>' +
+    [...cats].sort((a, b) => a.localeCompare(b, 'es')).map(c => `<option value="${c.replace(/"/g, '&quot;')}">${c}</option>`).join('');
+}
+
+function resetGlobalSearchFilters() {
+  ['gs-type-filter', 'gs-person-filter', 'gs-cat-filter', 'gs-date-from', 'gs-date-to'].forEach(id => { document.getElementById(id).value = ''; });
+  renderGlobalSearchResults();
+}
+
 function openGlobalSearch() {
   const marioOpt = document.querySelector('#gs-person-filter option[data-person="mario"]');
   const miriOpt  = document.querySelector('#gs-person-filter option[data-person="miri"]');
   if (marioOpt) marioOpt.textContent = getName('mario');
   if (miriOpt)  miriOpt.textContent  = getName('miri');
+  gsFillCategories();
   document.getElementById('global-search-input').value = '';
-  document.getElementById('gs-type-filter').value      = '';
-  document.getElementById('gs-person-filter').value    = '';
+  ['gs-type-filter', 'gs-person-filter', 'gs-cat-filter', 'gs-date-from', 'gs-date-to'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('global-search-summary').style.display = 'none';
   document.getElementById('global-search-results').innerHTML =
-    '<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px;">Escribe para buscar en todas las transacciones</div>';
+    '<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px;">Escribe para buscar o elige una categoría o un rango de fechas</div>';
   document.getElementById('modalGlobalSearch').classList.add('open');
   setTimeout(() => document.getElementById('global-search-input').focus(), 150);
 }
 
 function renderGlobalSearchResults() {
-  const query      = (document.getElementById('global-search-input').value || '').trim().toLowerCase();
+  const rawQuery   = (document.getElementById('global-search-input').value || '').trim();
+  const query      = gsNorm(rawQuery);
+  const amtQuery   = rawQuery.replace(',', '.');
   const typeFilter = document.getElementById('gs-type-filter').value;
   const personFilt = document.getElementById('gs-person-filter').value;
+  const catFilter  = document.getElementById('gs-cat-filter').value;
+  const dateFrom   = document.getElementById('gs-date-from').value;
+  const dateTo     = document.getElementById('gs-date-to').value;
   const el         = document.getElementById('global-search-results');
+  const sumEl      = document.getElementById('global-search-summary');
 
-  if (query.length < 2) {
-    el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px;">Escribe al menos 2 caracteres</div>';
+  const hasFilters = !!(typeFilter || personFilt || catFilter || dateFrom || dateTo);
+  if (!query && !hasFilters) {
+    sumEl.style.display = 'none';
+    el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px;">Escribe para buscar o elige una categoría o un rango de fechas</div>';
     return;
   }
 
@@ -5901,20 +6004,38 @@ function renderGlobalSearchResults() {
     (state.accounts[k] || []).forEach(a => { accOwner[a.id] = k; });
   });
 
-  const results = (state.transactions || []).filter(t => {
+  const all = (state.transactions || []).filter(t => {
     if (!t.date) return false;
     if (typeFilter && t.type !== typeFilter) return false;
-    if (personFilt && t.person !== personFilt) return false;
-    const inDesc = (t.desc     || '').toLowerCase().includes(query);
-    const inCat  = (t.category || '').toLowerCase().includes(query);
-    const inAmt  = String(t.amount || '').includes(query);
-    return inDesc || inCat || inAmt;
-  }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 100);
+    if (personFilt && (accOwner[t.accountId] || t.person) !== personFilt) return false;
+    if (catFilter && t.category !== catFilter) return false;
+    if (dateFrom && t.date < dateFrom) return false;
+    if (dateTo && t.date > dateTo) return false;
+    if (query) {
+      const inDesc = gsNorm(t.desc).includes(query);
+      const inCat  = gsNorm(t.category).includes(query);
+      const inAcc  = gsNorm(getAccountName(t.accountId)).includes(query);
+      const inAmt  = String(t.amount || '').includes(amtQuery);
+      if (!(inDesc || inCat || inAcc || inAmt)) return false;
+    }
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date));
+
+  const LIMIT = 200;
+  const results = all.slice(0, LIMIT);
 
   if (!results.length) {
+    sumEl.style.display = 'none';
     el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px;">Sin resultados</div>';
     return;
   }
+
+  const totIn  = all.filter(t => t.type === 'income').reduce((s, t) => s + (t.amount || 0), 0);
+  const totOut = all.filter(t => t.type === 'expense').reduce((s, t) => s + (t.amount || 0), 0);
+  sumEl.style.display = 'block';
+  sumEl.innerHTML = `${all.length} resultado${all.length === 1 ? '' : 's'}` +
+    (totIn  ? ` · <span style="color:var(--income);">+€${fmt(totIn)}</span>` : '') +
+    (totOut ? ` · <span style="color:var(--expense);">-€${fmt(totOut)}</span>` : '');
 
   const personColor = { mario: 'var(--mario)', miri: 'var(--miri)', common: 'var(--common)' };
   el.innerHTML = results.map(t => {
@@ -5931,7 +6052,7 @@ function renderGlobalSearchResults() {
       </div>
       <div style="font-size:14px;font-weight:700;color:${color};white-space:nowrap;">${sign}€${fmt(t.amount)}</div>
     </div>`;
-  }).join('') + (results.length === 100 ? '<div style="text-align:center;padding:12px;font-size:11px;color:var(--muted);">Mostrando los 100 más recientes</div>' : '');
+  }).join('') + (all.length > LIMIT ? `<div style="text-align:center;padding:12px;font-size:11px;color:var(--muted);">Mostrando los ${LIMIT} más recientes. Afina con las fechas o la categoría.</div>` : '');
 }
 
 function toggleDateFilter(person) {
@@ -6438,6 +6559,166 @@ function barSafeColor(hex) {
   return rgbToHex(mix(r), mix(g), mix(b));
 }
 
+// ===== Barras apiladas "cristal" =====
+// Cada segmento acaba en una cabeza redondeada y el siguiente arranca por detrás de esa curva.
+// Las barras reales de Chart.js se dejan transparentes (siguen sirviendo para tooltip/clic) y este plugin dibuja encima.
+const GLASS_BAR_RADIUS = 9;
+
+// Colores casi negros (tarjeta "negra"): se aclaran lo justo; el brillo del cristal hace el resto
+function glassBarBase(hex) {
+  if (!hex || hex[0] !== '#' || !isDarkColor(hex)) return hex;
+  const [r, g, b] = hexToRgb(hex);
+  const mix = c => c + (255 - c) * 0.30;
+  return rgbToHex(mix(r), mix(g), mix(b));
+}
+
+function glassSwatchCss(color) {
+  return `linear-gradient(145deg, ${adjustColor(color, 1.3)} 0%, ${color} 50%, ${adjustColor(color, 0.7)} 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28)`;
+}
+
+// Cualquier color CSS (#hex, rgba(), hsl(), nombre...) -> [r,g,b,a]. Lo que no es #hex lo normaliza el propio canvas.
+let _cssColorCtx = null;
+function cssRgba(c) {
+  if (!c) return [128, 128, 128, 1];
+  if (c[0] !== '#') {
+    try {
+      _cssColorCtx = _cssColorCtx || document.createElement('canvas').getContext('2d');
+      _cssColorCtx.fillStyle = '#808080';
+      _cssColorCtx.fillStyle = c;
+      c = _cssColorCtx.fillStyle;                          // queda como '#rrggbb' o 'rgba(r, g, b, a)'
+    } catch (e) { return [128, 128, 128, 1]; }
+  }
+  if (c[0] === '#') {
+    let h = c.slice(1);
+    if (h.length === 3) h = h.split('').map(x => x + x).join('');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
+  }
+  const m = c.match(/[\d.]+/g);
+  return m && m.length >= 3 ? [+m[0], +m[1], +m[2], m[3] !== undefined ? +m[3] : 1] : [128, 128, 128, 1];
+}
+function glassHex(c) { const [r, g, b] = cssRgba(c); return rgbToHex(r, g, b); }
+function shadeCss(c, f) {
+  const [r, g, b, a] = cssRgba(c), k = v => Math.min(255, Math.round(v * f));
+  return `rgba(${k(r)},${k(g)},${k(b)},${a})`;
+}
+
+// Donuts: degradado radial (más oscuro por dentro, brillo por fuera) + esquinas redondeadas y borde fino de cristal
+const GLASS_ARC = { borderRadius: 6, spacing: 2, borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)' };
+function glassArcFill(colors) {
+  return ctx => {
+    const base = colors[ctx.dataIndex % colors.length];
+    const ca = ctx.chart.chartArea;
+    if (!ca) return base;
+    const R = Math.min(ca.width, ca.height) / 2;
+    const cut = parseFloat(ctx.chart.options.cutout) / 100 || 0.6;
+    if (!(R > 0)) return base;
+    const cx = (ca.left + ca.right) / 2, cy = (ca.top + ca.bottom) / 2;
+    const g = ctx.chart.ctx.createRadialGradient(cx, cy, R * cut, cx, cy, R);
+    g.addColorStop(0,    shadeCss(base, 0.70));
+    g.addColorStop(0.55, shadeCss(base, 1));
+    g.addColorStop(1,    shadeCss(base, 1.30));
+    return g;
+  };
+}
+
+// Plugin de barras: se activa en los datasets que llevan `glassColor` (un color, o un array con uno por barra).
+// Funciona en barras apiladas (cada segmento por detrás de la curva del anterior) y agrupadas (cada barra con su cabeza redondeada).
+// La curva tiene SIEMPRE el mismo radio: los segmentos finos solo dejan ver un filo de la curva.
+const glassStackPlugin = {
+  id: 'glassStack',
+  beforeDatasetDraw(chart, args) {                      // las barras nativas no se pintan: lo hace este plugin
+    const ds = chart.data.datasets[args.index];
+    if (ds && ds.glassColor) return false;
+  },
+  beforeDatasetsDraw(chart) {
+    const ctx  = chart.ctx;
+    const sets = chart.data.datasets;
+    const n    = (chart.data.labels || []).length;
+    const sel  = chart.$glassSel === undefined ? null : chart.$glassSel;
+    const hot  = new Set((chart.getActiveElements() || []).map(a => a.index));
+
+    const tracePath = (x0, x1, yOuter, yInner, r, up, close) => {
+      const d = up ? 1 : -1;
+      ctx.beginPath();
+      ctx.moveTo(x0, yInner);
+      ctx.lineTo(x0, yOuter + d * r);
+      ctx.arcTo(x0, yOuter, x0 + r, yOuter, r);
+      ctx.lineTo(x1 - r, yOuter);
+      ctx.arcTo(x1, yOuter, x1, yOuter + d * r, r);
+      ctx.lineTo(x1, yInner);
+      if (close) ctx.closePath();
+    };
+
+    ctx.save();
+    for (let i = 0; i < n; i++) {
+      const groups = {};
+      sets.forEach((ds, k) => {
+        if (!ds.glassColor) return;
+        const v = ds.data[i];
+        if (v == null || !isFinite(v) || v === 0) return;
+        const meta = chart.getDatasetMeta(k);
+        if (meta.hidden || meta.type !== 'bar' || !meta.data[i]) return;
+        const pr = meta.data[i].getProps(['x', 'y', 'base', 'width'], false);
+        if (![pr.x, pr.y, pr.base, pr.width].every(Number.isFinite)) return;
+        const h = Math.abs(pr.base - pr.y);
+        if (h < 0.5) return;
+        const xs = chart.scales[meta.xAxisID || 'x'];
+        const stacked = !!(xs && xs.options && xs.options.stacked);
+        const key = (stacked ? 'S' : 'D' + k) + (v > 0 ? '+' : '-');
+        (groups[key] = groups[key] || []).push({
+          v, x: pr.x, w: pr.width, y: pr.y, base: pr.base, h,
+          color: Array.isArray(ds.glassColor) ? ds.glassColor[i] : ds.glassColor,
+          r: Math.min(GLASS_BAR_RADIUS, pr.width / 2)
+        });
+      });
+
+      Object.keys(groups).forEach(key => {
+        const list = groups[key], up = key.endsWith('+');
+        const yBase = list[0].base;                              // eje: todos los segmentos se extienden hasta él
+        for (let j = list.length - 1; j >= 0; j--) {             // de fuera hacia dentro; los de abajo tapan el resto
+          const sg = list[j];
+          if (j === 0) sg.r = Math.min(sg.r, sg.h);              // el de más adentro no tiene nada debajo: no puede curvar más de lo que mide
+          const yOuter = sg.y, yInner = yBase;
+          const x0 = sg.x - sg.w / 2, x1 = sg.x + sg.w / 2;
+          const col = sg.color || '#888888';
+          const top = Math.min(yOuter, sg.base), bot = Math.max(yOuter, sg.base);
+
+          // Barras no seleccionadas: se funden con el fondo en vez de usar transparencia
+          const dimmed = sel !== null && sel !== i;
+          const tone = c => { if (!dimmed) return c; const [r, g2, b] = hexToRgb(c), m = (v, bg) => v * 0.28 + bg * 0.72; return rgbToHex(m(r, 22), m(g2, 25), m(b, 34)); };
+          ctx.globalAlpha = 1;
+          tracePath(x0, x1, yOuter, yInner, sg.r, up, true);
+          const g = ctx.createLinearGradient(0, top, 0, bot + 0.01);
+          g.addColorStop(0,    tone(adjustColor(col, 1.22)));
+          g.addColorStop(0.55, tone(col));
+          g.addColorStop(1,    tone(adjustColor(col, 0.72)));
+          ctx.fillStyle = g; ctx.fill();
+
+          if (!dimmed) {
+            const sh = ctx.createLinearGradient(x0, 0, x1, 0);      // reflejo lateral
+            sh.addColorStop(0,    'rgba(255,255,255,0.26)');
+            sh.addColorStop(0.35, 'rgba(255,255,255,0.05)');
+            sh.addColorStop(0.7,  'rgba(255,255,255,0)');
+            sh.addColorStop(1,    'rgba(0,0,0,0.16)');
+            ctx.fillStyle = sh; ctx.fill();
+
+            const gl = ctx.createLinearGradient(0, yOuter, 0, yOuter + (up ? 1 : -1) * Math.min(sg.h * 0.5, 30));
+            gl.addColorStop(0, 'rgba(255,255,255,0.24)');           // brillo en la cabeza
+            gl.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = gl; ctx.fill();
+          }
+
+          if (hot.has(i)) { ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fill(); }
+
+          tracePath(x0, x1, yOuter, yInner, sg.r, up, false);     // borde fino de cristal
+          ctx.lineWidth = 1; ctx.strokeStyle = dimmed ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.24)'; ctx.stroke();
+        }
+      });
+    }
+    ctx.restore();
+  }
+};
+
 function renderAccounts(person) {
   const grid = document.getElementById(person + '-accounts-grid');
   const accounts = state.accounts[person];
@@ -6571,6 +6852,189 @@ function renderGlobal() {
   if (nextBtn) nextBtn.disabled = globalYear >= new Date().getFullYear();
 }
 
+
+// ===================== GLOBAL: GASTOS / INGRESOS POR CATEGORÍA (Mario + Miri) =====================
+// Un solo anillo: cada categoría = dos tramos seguidos (Mario y Miri), con la escala de tonos del color de cada perfil.
+// Los movimientos de cuentas comunes se reparten al 50 % entre ambos, igual que en los perfiles.
+let gcYear  = new Date().getFullYear();
+let gcMonth = null;   // 'YYYY-MM' | 'YYYY-TOTAL' (compartido por las dos gráficas)
+
+function gcHexToHsl(hex) {
+  let c = String(hex || '').trim().replace('#', '');
+  if (c.length === 3) c = c.split('').map(x => x + x).join('');
+  if (!/^[0-9a-f]{6}$/i.test(c)) return null;
+  const r = parseInt(c.slice(0, 2), 16) / 255, g = parseInt(c.slice(2, 4), 16) / 255, b = parseInt(c.slice(4, 6), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  let hh = 0, s = 0;
+  if (mx !== mn) {
+    const d = mx - mn;
+    s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    if (mx === r) hh = (g - b) / d + (g < b ? 6 : 0); else if (mx === g) hh = (b - r) / d + 2; else hh = (r - g) / d + 4;
+    hh *= 60;
+  }
+  return { h: hh, s, l };
+}
+// n shades of one colour: the biggest category (i = 0) gets the darkest tone, the smallest ones the lightest
+function gcRamp(hex, n) {
+  const base = gcHexToHsl(hex) || { h: 200, s: 0.7, l: 0.6 };
+  const dark = 0.40, light = 0.80;
+  const s = Math.max(0.45, base.s);
+  return Array.from({ length: n }, (_, i) => {
+    const l = n === 1 ? dark : dark + (light - dark) * (i / (n - 1));
+    return `hsl(${Math.round(base.h)},${Math.round(s * 100)}%,${Math.round(l * 100)}%)`;
+  });
+}
+function gcProfileColor(person) {
+  const v = getComputedStyle(document.body).getPropertyValue('--' + person).trim();
+  return v || (person === 'mario' ? '#60c8f5' : '#f472b6');
+}
+
+function gcCollect(person, txType, key, isTotal, year) {
+  const own    = new Set((state.accounts[person] || []).map(a => a.id));
+  const common = new Set((state.accounts.common || []).map(a => a.id));
+  const cats = {};
+  (state.transactions || []).forEach(t => {
+    if (!t.date || t.type !== txType) return;
+    if (!t.date.startsWith(isTotal ? String(year) : key)) return;
+    if (t.category === 'Transferencia' || t.category === 'Inversión') return;
+    const isOwn = own.has(t.accountId), isCom = common.has(t.accountId);
+    if (!isOwn && !isCom) return;
+    const f = isCom ? 0.5 : 1;
+    cats[t.category] = (cats[t.category] || 0) + t.amount * f;
+  });
+  return cats;
+}
+
+function changeGcYear(dir) {
+  const cur = new Date().getFullYear();
+  const ny = gcYear + dir;
+  if (ny > cur) return;
+  gcYear = ny;
+  gcMonth = null;
+  renderGlobalCatCharts();
+}
+function setGcMonth(key) { gcMonth = key; renderGlobalCatCharts(); }
+
+function gcPeriodLabel() {
+  const names = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  if (!gcMonth) return '';
+  return gcMonth.endsWith('-TOTAL') ? 'Total ' + gcYear : names[parseInt(gcMonth.split('-')[1]) - 1] + ' ' + gcYear;
+}
+function gcUpdateTitle() {
+  const t = document.getElementById('global-slide-title');
+  if (!t) return;
+  t.textContent = globalSlideIndex >= 2 ? `${GLOBAL_SLIDE_TITLES[globalSlideIndex]} — ${gcPeriodLabel()}` : GLOBAL_SLIDE_TITLES[globalSlideIndex];
+}
+
+function renderGlobalCatCharts() {
+  const now = new Date(), curYear = now.getFullYear();
+  if (gcYear > curYear) gcYear = curYear;
+  const maxMonth = gcYear === curYear ? now.getMonth() + 1 : 12;
+  if (!gcMonth || parseInt(gcMonth.split('-')[0]) !== gcYear) gcMonth = `${gcYear}-${String(maxMonth).padStart(2, '0')}`;
+  const isTotal = gcMonth.endsWith('-TOTAL');
+  const names = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const pill = i => {
+    const key = `${gcYear}-${String(i + 1).padStart(2, '0')}`;
+    return `<button class="chart-pill${key === gcMonth ? ' active' : ''}" style="${i + 1 > maxMonth ? 'opacity:0.25;pointer-events:none;' : ''}" onclick="setGcMonth('${key}')">${names[i]}</button>`;
+  };
+  ['exp', 'inc'].forEach(k => {
+    const yl = document.getElementById(`gc-${k}-year-label`); if (yl) yl.textContent = gcYear;
+    const yn = document.getElementById(`gc-${k}-year-next`);  if (yn) yn.style.opacity = gcYear >= curYear ? '0.3' : '1';
+    const h1 = document.getElementById(`gc-${k}-h1`); if (h1) h1.innerHTML = [0,1,2,3,4,5].map(pill).join('');
+    const h2 = document.getElementById(`gc-${k}-h2`); if (h2) h2.innerHTML = [6,7,8,9,10,11].map(pill).join('');
+    const ts = document.getElementById(`gc-${k}-total-slot`);
+    if (ts) ts.innerHTML = `<button class="chart-pill${isTotal ? ' active' : ''}" onclick="setGcMonth('${gcYear}-TOTAL')">Total</button>`;
+    renderGcDonut(k, isTotal);
+  });
+  gcUpdateTitle();
+}
+
+function renderGcDonut(k, isTotal) {
+  const inc = k === 'inc';
+  const id  = `gc-${k}-canvas`;
+  destroyChart(id);
+  const msgEl = document.getElementById(`gc-${k}-msg`), wrapEl = document.getElementById(`gc-${k}-wrap`), legEl = document.getElementById(`gc-${k}-legend`);
+  if (!msgEl || !wrapEl) return;
+
+  const persons = ['mario', 'miri'].filter(p => isProfileActive(p));
+  const per = {};
+  persons.forEach(p => { per[p] = gcCollect(p, inc ? 'income' : 'expense', gcMonth, isTotal, gcYear); });
+  const catTotals = {};
+  persons.forEach(p => Object.entries(per[p]).forEach(([c, v]) => { catTotals[c] = (catTotals[c] || 0) + v; }));
+  const sorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+  if (!sorted.length) {
+    msgEl.textContent = isTotal ? (inc ? 'Sin ingresos registrados este año' : 'Sin gastos registrados este año') : (inc ? 'Sin ingresos registrados este mes' : 'Sin gastos registrados este mes');
+    msgEl.style.display = 'block'; wrapEl.style.display = 'none';
+    return;
+  }
+  msgEl.style.display = 'none'; wrapEl.style.display = 'flex';
+
+  const ctx = document.getElementById(id);
+  if (!ctx || ctx.offsetWidth === 0) return;
+
+  const ramps = {};
+  persons.forEach(p => { ramps[p] = gcRamp(gcProfileColor(p), sorted.length); });
+  // interleaved data: [cat0·Mario, cat0·Miri, cat1·Mario, ...]
+  const data = [], colors = [], labels = [];
+  sorted.forEach(([c], i) => persons.forEach(p => {
+    data.push(per[p][c] || 0); colors.push(ramps[p][i]); labels.push(`${c} · ${getName(p)}`);
+  }));
+  const step  = persons.length;
+  const total = sorted.reduce((s, e) => s + e[1], 0);
+
+  const centerText = {
+    id: 'centerText_' + id,
+    afterDraw(chart) {
+      if (!chart.chartArea) return;
+      const { width, height, left, top } = chart.chartArea;
+      const cx = left + width / 2, cy = top + height / 2, c = chart.ctx;
+      c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#e0e6f4'; c.font = 'bold 15px Outfit, Arial, sans-serif'; c.fillText('€' + fmt(total), cx, cy - 8);
+      c.font = '10px Outfit, Arial, sans-serif'; c.fillStyle = '#7a8ba8'; c.fillText('total', cx, cy + 10);
+      c.restore();
+    }
+  };
+  chartInstances[id] = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, ...GLASS_ARC, backgroundColor: glassArcFill(colors), hoverOffset: 6 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.label}: €${fmt(c.raw)}` } } }
+    },
+    plugins: [centerText]
+  });
+
+  if (legEl) {
+    legEl.innerHTML = sorted.map(([c, v], i) => {
+      const squares = persons.map(p => `<div style="width:9px;height:9px;border-radius:2px;background:${ramps[p][i]};"></div>`).join('');
+      const detail  = persons.filter(p => (per[p][c] || 0) > 0).map(p => `<span style="color:${gcProfileColor(p)};">${getName(p)}</span> <span class="gc-val">€${fmt(per[p][c])}</span>`).join(' · ');
+      return `<div class="cat-legend-item" data-idx="${i}" onclick="toggleGcSlice('${k}',${i})" style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+        <div style="display:flex;gap:2px;flex-shrink:0;">${squares}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--muted);">
+            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c}</span>
+            <span class="gc-val" style="color:var(--text);font-weight:600;white-space:nowrap;">€${fmt(v)}</span>
+          </div>
+          ${persons.length > 1 ? `<div style="font-size:9.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${detail}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+    legEl._step = step;
+  }
+}
+
+function toggleGcSlice(k, i) {
+  const chart = chartInstances[`gc-${k}-canvas`];
+  const legEl = document.getElementById(`gc-${k}-legend`);
+  if (!chart || !legEl) return;
+  const step = legEl._step || 2;
+  for (let j = 0; j < step; j++) chart.toggleDataVisibility(i * step + j);
+  chart.update();
+  const row = legEl.querySelector(`[data-idx="${i}"]`);
+  if (row) row.style.opacity = chart.getDataVisibility(i * step) ? '1' : '0.35';
+}
+
 // ===================== GLOBAL PATRIMONY CHART =====================
 let globalYear = new Date().getFullYear();
 let globalPatrimonyChart = null;
@@ -6578,20 +7042,42 @@ let globalPatrimonyChart = null;
 let globalViewMode = 'months'; // 'months' | 'years'
 let globalSlideIndex = 0;
 let globalLineChart  = null;
-const GLOBAL_SLIDE_TITLES = ['Evolución del patrimonio', 'Patrimonio total'];
+const GLOBAL_SLIDE_TITLES = ['Evolución del patrimonio', 'Patrimonio total', 'Gastos por categoría', 'Ingresos por categoría'];
+const GLOBAL_SLIDES = 4;
+
+// The card takes the height of the slide being shown (not of the tallest one)
+function fitGlobalCarousel() {
+  const outer = document.getElementById('global-carousel-outer');
+  const track = document.getElementById('global-carousel-track');
+  if (!outer || !track) return;
+  const slide = track.children[globalSlideIndex];
+  if (!slide) return;
+  const h = slide.offsetHeight;
+  if (h > 0) outer.style.height = h + 'px';
+  if (!outer._fitInit && typeof ResizeObserver !== 'undefined') {
+    outer._fitInit = true;
+    track.style.alignItems = 'flex-start';
+    outer.style.transition = 'height .3s ease';
+    const ro = new ResizeObserver(() => fitGlobalCarousel());
+    Array.from(track.children).forEach(c => ro.observe(c));
+    fitGlobalCarousel();
+  }
+}
 
 function goGlobalSlide(index) {
   globalSlideIndex = index;
   const track = document.getElementById('global-carousel-track');
   if (track) track.style.transform = `translateX(-${index * 100}%)`;
-  [0, 1].forEach(i => {
+  for (let i = 0; i < GLOBAL_SLIDES; i++) {
     const d = document.getElementById('global-dot-' + i);
     if (d) d.classList.toggle('active', i === index);
-  });
-  const t = document.getElementById('global-slide-title');
-  if (t) t.textContent = GLOBAL_SLIDE_TITLES[index];
+  }
+  gcUpdateTitle();
+  updateGlobalViewToggle();
   if (globalLineChart) globalLineChart.resize();
   if (globalPatrimonyChart) globalPatrimonyChart.resize();
+  ['exp', 'inc'].forEach(k => { const c = chartInstances['gc-' + k + '-canvas']; if (c) c.resize(); });
+  fitGlobalCarousel();
 }
 
 function initGlobalCarouselSwipe() {
@@ -6608,8 +7094,8 @@ function initGlobalCarouselSwipe() {
     const dx = e.changedTouches[0].clientX - startX;
     const dy = e.changedTouches[0].clientY - startY;
     if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
-      if (dx < 0 && globalSlideIndex < 1) goGlobalSlide(1);
-      if (dx > 0 && globalSlideIndex > 0) goGlobalSlide(0);
+      if (dx < 0 && globalSlideIndex < GLOBAL_SLIDES - 1) goGlobalSlide(globalSlideIndex + 1);
+      if (dx > 0 && globalSlideIndex > 0) goGlobalSlide(globalSlideIndex - 1);
     }
   }, { passive: true });
 }
@@ -6628,8 +7114,10 @@ function updateGlobalViewToggle() {
     b.style.color       = on ? 'var(--global)' : 'var(--muted)';
     b.style.background  = on ? 'rgba(255,255,255,0.06)' : 'transparent';
   });
+  const onCat = globalSlideIndex >= 2;   // category donuts have their own selector
+  ['global-view-months', 'global-view-years'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = onCat ? 'none' : ''; });
   const nav = document.getElementById('global-year-nav');
-  if (nav) nav.style.display = isYears ? 'none' : 'flex';
+  if (nav) nav.style.display = (isYears || onCat) ? 'none' : 'flex';
 }
 
 function changeGlobalYear(dir) {
@@ -6639,6 +7127,11 @@ function changeGlobalYear(dir) {
 }
 
 function renderGlobalPatrimonyChart() {
+  renderGlobalPatrimonyChartInner();
+  renderGlobalCatCharts();
+}
+
+function renderGlobalPatrimonyChartInner() {
   if (globalPatrimonyChart) { globalPatrimonyChart.destroy(); globalPatrimonyChart = null; }
   if (globalLineChart)      { globalLineChart.destroy();      globalLineChart = null; }
   initGlobalCarouselSwipe();
@@ -6772,21 +7265,6 @@ function renderGlobalPatrimonyChart() {
     { label: 'Inversión',      data: investData,  color: pal[4] },
   ].filter(s => !s.person || isProfileActive(s.person));
 
-  // Helper: build per-bar backgroundColor arrays, dimming non-selected bars
-  function buildBarColors(selectedIdx) {
-    return series.map(s => ({
-      backgroundColor: s.data.map((_, i) =>
-        selectedIdx === null || i === selectedIdx ? s.color + 'ee' : s.color + '33'
-      ),
-      borderColor: s.data.map((_, i) =>
-        selectedIdx === null || i === selectedIdx ? s.color : s.color + '44'
-      ),
-      hoverBackgroundColor: s.data.map((_, i) =>
-        selectedIdx === null || i === selectedIdx ? s.color : s.color + '55'
-      ),
-    }));
-  }
-
   let selectedPatrimonyIdx = null;
 
   globalPatrimonyChart = new Chart(ctx, {
@@ -6796,13 +7274,14 @@ function renderGlobalPatrimonyChart() {
       datasets: series.map(s => ({
         label: s.label,
         data: s.data,
-        backgroundColor: s.data.map(() => s.color + 'cc'),
-        borderColor: s.data.map(() => s.color),
+        backgroundColor: 'transparent',
         borderWidth: 0,
-        borderRadius: 0,
-        hoverBackgroundColor: s.data.map(() => s.color),
+        hoverBackgroundColor: 'transparent',
+        glassColor: s.color,
+        barPercentage: 0.8,
       }))
     },
+    plugins: [glassStackPlugin],
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
@@ -6813,12 +7292,7 @@ function renderGlobalPatrimonyChart() {
         // Toggle off if same bar tapped again
         selectedPatrimonyIdx = selectedPatrimonyIdx === idx ? null : idx;
 
-        const cols = buildBarColors(selectedPatrimonyIdx);
-        globalPatrimonyChart.data.datasets.forEach((ds, i) => {
-          ds.backgroundColor      = cols[i].backgroundColor;
-          ds.borderColor          = cols[i].borderColor;
-          ds.hoverBackgroundColor = cols[i].hoverBackgroundColor;
-        });
+        globalPatrimonyChart.$glassSel = selectedPatrimonyIdx;   // el plugin atenúa el resto de barras
         globalPatrimonyChart.update('none'); // 'none' = no animation, instant
 
         if (selectedPatrimonyIdx !== null) {
@@ -6914,7 +7388,8 @@ function renderGlobalPatrimonyChart() {
             type: 'bar', label: 'Variación', yAxisID: 'yd', order: 2,
             data: deltaData,
             backgroundColor: deltaData.map(v => v == null ? 'transparent' : (v >= 0 ? upC : dnC) + 'cc'),
-            borderRadius: 3, barPercentage: 0.6, categoryPercentage: 0.9
+            glassColor: deltaData.map(v => v == null ? null : glassHex(v >= 0 ? upC : dnC)),
+            barPercentage: 0.6, categoryPercentage: 0.9
           }
         ]
       },
@@ -6945,7 +7420,7 @@ function renderGlobalPatrimonyChart() {
           }
         }
       },
-      plugins: [deltaLabels]
+      plugins: [glassStackPlugin, deltaLabels]
     });
   }
 
@@ -6953,7 +7428,7 @@ function renderGlobalPatrimonyChart() {
   if (legEl) {
     legEl.innerHTML = series.map(s => `
       <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);">
-        <div style="width:10px;height:10px;border-radius:3px;background:${s.color};flex-shrink:0;"></div>
+        <div style="width:10px;height:10px;border-radius:3px;background:${glassSwatchCss(s.color)};flex-shrink:0;"></div>
         <span>${s.label}</span>
       </div>`).join('');
   }
@@ -6962,12 +7437,7 @@ function renderGlobalPatrimonyChart() {
   const lastIdx = [...months.map((m, i) => ({ i, hasData: series.some(s => s.data[i] !== null) }))].reverse().find(x => x.hasData);
   if (lastIdx) {
     selectedPatrimonyIdx = lastIdx.i;
-    const cols = buildBarColors(selectedPatrimonyIdx);
-    globalPatrimonyChart.data.datasets.forEach((ds, i) => {
-      ds.backgroundColor      = cols[i].backgroundColor;
-      ds.borderColor          = cols[i].borderColor;
-      ds.hoverBackgroundColor = cols[i].hoverBackgroundColor;
-    });
+    globalPatrimonyChart.$glassSel = selectedPatrimonyIdx;
     globalPatrimonyChart.update('none');
     renderGlobalChartTapSummary(selectedPatrimonyIdx, months, series);
   }
@@ -6985,7 +7455,7 @@ function renderGlobalChartTapSummary(idx, months, series) {
     .filter(r => r.val > 0)
     .map(r => `<div style="display:flex;justify-content:space-between;gap:8px;padding:2px 0;">
         <span style="display:flex;align-items:center;gap:5px;">
-          <span style="width:8px;height:8px;border-radius:2px;background:${r.color};display:inline-block;flex-shrink:0;"></span>
+          <span style="width:8px;height:8px;border-radius:2px;background:${glassSwatchCss(r.color)};display:inline-block;flex-shrink:0;"></span>
           <span style="color:var(--muted);">${r.label}</span>
         </span>
         <span class="gb-val" style="font-weight:600;">€${fmt(r.val)}</span>
@@ -7868,7 +8338,7 @@ function openSubDetail(person, subId) {
   document.getElementById('subdetail-l-acc').textContent   = isIncome ? 'Cuenta de destino' : 'Cuenta de cargo';
   document.getElementById('subdetail-l-total').textContent = isIncome ? 'Total cobrado' : 'Total pagado';
   document.getElementById('subdetail-l-hist').textContent  = isIncome ? 'Historial de cobros' : 'Historial de pagos';
-  document.getElementById('subdetail-account').textContent = getAccountName(sub.accountId);
+  document.getElementById('subdetail-account').textContent = getAccountLabel(sub.accountId);
   document.getElementById('subdetail-total-paid').textContent = '€' + fmt(totalPaid);
 
   const nextEl = document.getElementById('subdetail-nextdate');
@@ -7925,7 +8395,7 @@ function renderSubHistory(sub) {
     return `<div class="sub-history-item" style="cursor:pointer;" onclick="openEditPayment('${detailSubPerson}','${detailSubId}','${p.id}')">
       <div style="width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${subLogoHTML(sub.name, sub.emoji, 18)}</div>
       <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;font-weight:500;">${getAccountName(p.accountId)}</div>
+        <div style="font-size:13px;font-weight:500;">${getAccountLabel(p.accountId)}</div>
         <div style="font-size:11px;color:var(--muted);">${d}${p.note ? ` · ${p.note}` : ''}</div>
       </div>
       <div style="font-weight:600;color:var(${sub.kind === 'income' ? '--income' : '--expense'});">${sub.kind === 'income' ? '+' : '-'}€${fmt(p.amount)}</div>
@@ -8236,7 +8706,7 @@ function renderPendingSubsList() {
       <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${subLogoHTML(sub.name, sub.emoji, 22)}</div>
       <div style="flex:1;min-width:0;">
         <div style="font-size:13px;font-weight:600;">${sub.name}</div>
-        <div style="font-size:11px;color:var(--muted);">${getAccountName(sub.accountId)} · Venció ${daysStr}</div>
+        <div style="font-size:11px;color:var(--muted);">${getAccountLabel(sub.accountId)} · Venció ${daysStr}</div>
         ${sub.isCommon ? `<div style="font-size:10px;color:var(--common);font-weight:600;">Común</div>` : ''}
       </div>
       <div style="text-align:right;margin-right:8px;">
@@ -8796,7 +9266,7 @@ function renderDebtHistory(d) {
       <div class="debt-history-item" style="cursor:pointer;" onclick="deleteDebtPayment('${detailDebtPerson}','${detailDebtId}','${p.id}')">
         <span class="debt-history-type ${p.type}">${label}</span>
         <div class="debt-history-info">
-          <div style="font-weight:500;">${accName}</div>
+          <div style="font-weight:500;">${getAccountLabel(p.accountId)}</div>
           <div style="font-size:11px;color:var(--muted);">${dateStr}</div>
           ${splitHtml}
         </div>
@@ -9459,9 +9929,14 @@ function lsimRun() {
     document.getElementById('lsim-afford').innerHTML = '';
     document.getElementById('lsim-years-table').innerHTML = '';
     document.getElementById('lsim-create-btn').disabled = true;
+    document.getElementById('lsim-export-btn').disabled = true;
     return;
   }
   document.getElementById('lsim-create-btn').disabled = false;
+  const nValid = res.filter(Boolean).length;
+  const exBtn = document.getElementById('lsim-export-btn');
+  exBtn.disabled = false;
+  exBtn.textContent = nValid > 1 ? `📥 Exportar a Excel (${nValid} ofertas)` : '📥 Exportar a Excel';
 
   // Detail of the selected offer
   const o = lsimCurrent();
@@ -9534,6 +10009,143 @@ function lsimRun() {
   document.getElementById('lsim-create-btn').textContent = `Crear deuda en ${getName(lsim.person)}`;
 }
 function lsimAutoFillIfNeeded() { /* income/others are filled on open and when the person changes */ }
+
+// Excel del simulador: hoja "Comparativa" con todas las ofertas válidas + un cuadro de amortización mensual completo por oferta.
+// Son valores calculados (sin fórmulas vivas), salvo la fila de totales de cada cuadro.
+function lsimExportExcel() {
+  if (!lsim) return;
+  if (typeof XLSX === 'undefined') { showToast('Librería Excel no disponible, intenta de nuevo', 'error'); return; }
+  const kind = lsim.type, mort = kind === 'mortgage', g = lsim.g;
+  const items = [];
+  lsim.offers.forEach((o, i) => { const r = lsimResult(o); if (r) items.push({ letter: String.fromCharCode(65 + i), o, r }); });
+  if (!items.length) { showToast('Completa los datos de al menos una oferta', 'error'); return; }
+  const skipped = lsim.offers.length - items.length;
+  const income = lsimNum('lsim-income'), others = lsimNum('lsim-others');
+  const who = lsim.who === 'both' ? getName('mario') + ' y ' + getName('miri') : getName(lsim.who);
+  const EURF = '#,##0.00 "€"', PCT2 = '0.00%', PCT1 = '0.0%';
+  const rateLbl = { fixed: 'Fija', mixed: 'Mixta', variable: 'Variable' };
+  const anyVar = mort && items.some(x => x.o.rate !== 'fixed');
+  const anyMixed = mort && items.some(x => x.o.rate === 'mixed');
+  const anyRev = items.some(x => x.r.quotaAfter !== null && Math.abs(x.r.quotaAfter - x.r.firstQuota) > 0.005);
+
+  // ---------- Hoja 1: comparativa ----------
+  const rows = [], zs = [];
+  const add = (label, fn, z) => { rows.push([label, ...items.map(fn)]); zs.push(z || null); };
+  rows.push(['Simulador de ' + (mort ? 'hipotecas' : 'préstamos')]); zs.push(null);
+  rows.push(['Generado el ' + new Date().toLocaleDateString('es-ES') + ' · Paga: ' + who]); zs.push(null);
+  if (anyVar && lsim.shift) { rows.push(['Escenario Euribor: ' + (lsim.shift > 0 ? '+' : '') + lsim.shift + ' pp sobre el estimado']); zs.push(null); }
+  rows.push([]); zs.push(null);
+  add('', x => 'Oferta ' + x.letter);
+  add('Nombre', x => x.o.name || '—');
+
+  rows.push([]); zs.push(null);
+  rows.push(['DATOS DE LA OFERTA']); zs.push(null);
+  if (mort) {
+    add('Precio vivienda', x => x.o.price || 0, EURF);
+    add('Entrada', x => (x.o.down || 0) / 100, PCT1);
+    add('Importe a financiar', x => x.r.capital, EURF);
+    add('Plazo (años)', x => x.o.years || 0, '0');
+    add('Tipo de interés', x => rateLbl[x.o.rate] || 'Fija');
+    add(anyMixed ? 'TIN (fijo / primer tramo)' : 'TIN inicial', x => x.r.tinFix / 100, PCT2);
+    if (anyMixed) add('Años a tipo fijo', x => x.o.rate === 'mixed' ? (x.o.fixy || 0) : '—', '0');
+    if (anyVar) {
+      add('Euribor estimado (con escenario)', x => x.o.rate === 'fixed' ? '—' : ((x.o.eur || 0) + lsim.shift) / 100, PCT2);
+      add('Diferencial', x => x.o.rate === 'fixed' ? '—' : (x.o.spread || 0) / 100, PCT2);
+      add('TIN tras revisión', x => x.o.rate === 'fixed' ? '—' : x.r.varTin / 100, PCT2);
+    }
+  } else {
+    add('Importe', x => x.r.capital, EURF);
+    add('Plazo (meses)', x => x.r.months, '0');
+    add('TIN', x => x.r.tinFix / 100, PCT2);
+  }
+  add('Comisión de apertura', x => (x.o.open || 0) / 100, PCT2);
+  add(mort ? 'Tasación / otros gastos financieros' : 'Gastos de contratación', x => x.o.fees || 0, EURF);
+  add('Seguros vinculados (€/mes)', x => x.o.ins || 0, EURF);
+
+  rows.push([]); zs.push(null);
+  rows.push(['RESULTADO']); zs.push(null);
+  add('Cuota mensual inicial' + (items.some(x => x.r.ins) ? ' (con seguros)' : ''), x => x.r.firstQuota + x.r.ins, EURF);
+  if (anyRev) add('Cuota tras revisión', x => (x.r.quotaAfter !== null && Math.abs(x.r.quotaAfter - x.r.firstQuota) > 0.005) ? x.r.quotaAfter + x.r.ins : '—', EURF);
+  add('Cuota máxima', x => x.r.maxQuota + x.r.ins, EURF);
+  add('Intereses totales', x => x.r.totalInterest, EURF);
+  add('Comisiones y gastos', x => x.r.upfront, EURF);
+  add('Seguros durante el plazo', x => x.r.insTotal, EURF);
+  add('Coste total del crédito', x => x.r.totalCost, EURF);
+  add('Total a devolver (capital + coste)', x => x.r.capital + x.r.totalCost, EURF);
+  add('TAE real (con comisiones y seguros)', x => x.r.tae / 100, PCT2);
+  add('TAE solo del TIN', x => x.r.tea / 100, PCT2);
+  if (items.length > 1) {
+    const best = items.reduce((b, x) => x.r.totalCost < b.r.totalCost ? x : b, items[0]);
+    const worst = Math.max(...items.map(x => x.r.totalCost));
+    rows.push([]); zs.push(null);
+    rows.push([`Menor coste total: Oferta ${best.letter}${best.o.name && best.o.name !== 'Oferta ' + best.letter ? ' (' + best.o.name + ')' : ''} — ${fmt(worst - best.r.totalCost)} € menos que la más cara`]); zs.push(null);
+  }
+
+  if (mort) {
+    rows.push([]); zs.push(null);
+    rows.push(['DINERO NECESARIO AL CONTADO']); zs.push(null);
+    add('Entrada', x => x.r.buy.down, EURF);
+    add(g.prop === 'new' ? 'IVA + AJD' : 'ITP + AJD', x => x.r.buy.taxes, EURF);
+    add('Notaría, registro, gestoría y tasación', x => x.r.buy.other, EURF);
+    add('Comisión de apertura + gastos financieros', x => x.r.upfront, EURF);
+    add('Total al contado', x => x.r.buy.cash, EURF);
+  }
+
+  if (income > 0) {
+    rows.push([]); zs.push(null);
+    rows.push(['ASEQUIBILIDAD']); zs.push(null);
+    const eff = items.map(x => lsimEffort(x.r, income, others));
+    add('Ingresos netos mensuales', x => income, EURF);
+    add('Otras cuotas mensuales', x => others, EURF);
+    add('Esfuerzo (cuota inicial + otras cuotas / ingresos)', (x, i) => eff[i].ratio / 100, PCT1);
+    add('Esfuerzo máximo (tras revisiones)', (x, i) => eff[i].ratioMax / 100, PCT1);
+    add('Cuota máxima recomendada (35 %)', (x, i) => Math.max(0, eff[i].maxQuota), EURF);
+    add('Ingresos mínimos para esta cuota', (x, i) => eff[i].minIncome, EURF);
+    add('Libre cada mes tras la cuota inicial', x => income - (x.r.firstQuota + x.r.ins) - others, EURF);
+  }
+
+  rows.push([]); zs.push(null);
+  rows.push(['NOTAS']); zs.push(null);
+  rows.push(['Cálculo orientativo con sistema francés, revisión anual del tipo y Euribor constante en el escenario elegido. No es una oferta vinculante.']); zs.push(null);
+  if (mort) { rows.push([`Compra: ${g.prop === 'new' ? 'obra nueva' : 'segunda mano'} · ${g.prop === 'new' ? 'IVA' : 'ITP'} ${g.tax1} % · AJD ${g.tax2} % · notaría + registro ${fmt(g.notary)} € · gestoría + tasación ${fmt(g.gest)} €`]); zs.push(null); }
+  rows.push(['Referencia bancaria de esfuerzo: hasta el 30 % es cómodo; por encima del 35 % suele denegarse.']); zs.push(null);
+  if (skipped > 0) { rows.push([`${skipped} oferta${skipped > 1 ? 's' : ''} sin datos completos no se ha${skipped > 1 ? 'n' : ''} incluido.`]); zs.push(null); }
+
+  const wsC = XLSX.utils.aoa_to_sheet(rows);
+  rows.forEach((r, ri) => zs[ri] && r.slice(1).forEach((v, ci) => {
+    const c = wsC[XLSX.utils.encode_cell({ r: ri, c: ci + 1 })];
+    if (c && c.t === 'n') c.z = zs[ri];
+  }));
+  wsC['!cols'] = [{ wch: 46 }, ...items.map(() => ({ wch: 20 }))];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, wsC, 'Comparativa');
+
+  // ---------- Una hoja por oferta: cuadro de amortización mensual completo ----------
+  items.forEach(x => {
+    const r = x.r, o = x.o, n = r.months;
+    const head = ['Mes', 'Año', 'TIN', 'Cuota', 'Intereses', 'Capital', 'Seguro', 'Pendiente'];
+    const sub = `Capital ${fmt(r.capital)} € · ${n} meses · TIN ${r.tinFix.toFixed(2)} %` + (r.quotaAfter !== null && Math.abs(r.quotaAfter - r.firstQuota) > 0.005 ? ` (revisable${lsim.shift ? ', escenario ' + (lsim.shift > 0 ? '+' : '') + lsim.shift + ' pp' : ''})` : '') + (r.ins ? ` · seguro ${fmt(r.ins)} €/mes` : '');
+    const data = [[`Cuadro de amortización · Oferta ${x.letter}${o.name && o.name !== 'Oferta ' + x.letter ? ' · ' + o.name : ''}`], [sub], [], head];
+    r.rows.forEach((p, i) => data.push([i + 1, Math.floor(i / 12) + 1, p.tin / 100, p.quota, p.interest, p.capital, r.ins, p.balance]));
+    const first = 5, last = 4 + n;
+    data.push(['Total', '', '', null, null, null, null, '']);
+    const ws = XLSX.utils.aoa_to_sheet(data);
+    const zc = ['0', '0', PCT2, EURF, EURF, EURF, EURF, EURF];
+    for (let i = 0; i < n; i++) zc.forEach((z, c) => { const cell = ws[XLSX.utils.encode_cell({ r: 4 + i, c })]; if (cell && cell.t === 'n') cell.z = z; });
+    [['D', 3, 'quota'], ['E', 4, 'interest'], ['F', 5, 'capital'], ['G', 6, 'ins']].forEach(([L, c, k]) => {
+      const v = k === 'ins' ? r.ins * n : r.rows.reduce((s, p) => s + p[k], 0);
+      ws[XLSX.utils.encode_cell({ r: last, c })] = { t: 'n', v, f: `SUM(${L}${first}:${L}${last})`, z: EURF };
+    });
+    ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: last, c: 7 } });
+    ws['!cols'] = [{ wch: 7 }, { wch: 6 }, { wch: 9 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 16 }];
+    const sheetName = (x.letter + ' ' + (o.name || '')).replace(/[\\\/\?\*\[\]:]/g, '').trim().slice(0, 31) || x.letter;
+    XLSX.utils.book_append_sheet(wb, ws, sheetName);
+  });
+
+  const date = new Date().toISOString().split('T')[0];
+  deliverXlsx(wb, `simulador-${mort ? 'hipoteca' : 'prestamo'}-${date}.xlsx`, 'Simulador de ' + (mort ? 'hipotecas' : 'préstamos'), 'Excel del simulador listo para guardar ✓');
+}
 
 function lsimCreateDebt() {
   const o = lsimCurrent(), r = lsimResult(o, lsim.shift);
@@ -10379,7 +10991,7 @@ function renderDeposits(person) {
       : `<span style="color:var(--muted)">Liquidado el ${fmtDate(d.liquidationDate || d.endDate)}</span>`;
 
     const sourceAcc = findAccountById(d.sourceId);
-    const sourceName = sourceAcc ? sourceAcc.name : '—';
+    const sourceName = getAccountLabel(d.sourceId);
 
     const deleteBtn = status === 'liquidated'
       ? `<button class="btn-delete-debt" onclick="event.stopPropagation();deleteDeposit('${person}','${d.id}')" style="margin-top:10px;width:100%;font-size:12px;">🗑 Eliminar registro</button>`
@@ -10656,7 +11268,7 @@ function renderRemunerations(person) {
       <div class="sub-emoji">💰</div>
       <div class="sub-info">
         <div class="sub-name">${dispName}</div>
-        <div class="sub-desc">${accName}</div>
+        <div class="sub-desc">${getAccountLabel(r.accountId)}</div>
         <div class="sub-meta">
           <span class="sub-cycle-badge">${CYCLE_LABELS[r.cycle] || r.cycle}</span>
           ${acc && acc.rate != null ? `<span class="sub-cycle-badge" style="background:rgba(16,217,160,0.12);color:var(--income);border-color:rgba(16,217,160,0.3);">${acc.rate}% TAE</span>` : ''}
@@ -10694,7 +11306,7 @@ function openRemunDetail(person, id) {
   document.getElementById('remundetail-desc').textContent    = r.notes || '';
   document.getElementById('remundetail-desc').style.display  = r.notes ? 'block' : 'none';
   document.getElementById('remundetail-total').textContent   = '€' + fmt(total);
-  document.getElementById('remundetail-account').textContent = accName;
+  document.getElementById('remundetail-account').textContent = getAccountLabel(r.accountId);
   document.getElementById('remundetail-last').textContent = last
     ? `€${fmt(last.amount)} · ${new Date(last.date + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}`
     : '—';
@@ -11414,14 +12026,14 @@ function selectInvDist(dist) {
   document.getElementById('invdist-dist').className = 'op-type-btn' + (dist === 'dist' ? ' active-income' : '');
 }
 
-function populateInvAccounts(selId) {
+function populateInvAccounts(selId, selectedId) {
   const all = [
     ...state.accounts.mario.map(a => ({ ...a, label: `${a.name} (${getName('mario')})` })),
     ...state.accounts.miri.map(a => ({ ...a, label: `${a.name} (${getName('miri')})` })),
     ...state.accounts.common.map(a => ({ ...a, label: `${a.name} (Común)` }))
   ];
   document.getElementById(selId).innerHTML = all.length
-    ? all.map(a => `<option value="${a.id}">${a.label} — €${fmt(a.balance)}</option>`).join('')
+    ? all.map(a => `<option value="${a.id}"${selectedId && a.id === selectedId ? ' selected' : ''}>${a.label} — €${fmt(a.balance)}</option>`).join('')
     : '<option value="">Sin cuentas disponibles</option>';
 }
 
@@ -12181,8 +12793,8 @@ function advanceContribDate(c) {
 
 function executeContribution(id) {
   const c   = (state.contributions || []).find(x => x.id === id);
-  const inv = getPositionById(c.fundId);
-  const acc = findAccountById(c.accountId);
+  const inv = c ? getPositionById(c.fundId) : null;
+  const acc = c ? findAccountById(c.accountId) : null;
   if (!c || !inv) { showToast('Posición no encontrada', 'error'); return; }
   if (!acc || acc.balance < c.amount) { showToast('Saldo insuficiente en la cuenta de cargo', 'error'); return; }
 
@@ -12237,7 +12849,7 @@ function renderContributions() {
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;">
           <div>
             <div style="font-weight:600;font-size:14px;">${inv ? inv.name : '— fondo eliminado —'}</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${CONTRIB_CYCLE_LABELS[c.cycle] || c.cycle} · ${acc ? acc.name : '—'}${c.notes ? ' · ' + c.notes : ''}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${CONTRIB_CYCLE_LABELS[c.cycle] || c.cycle} · ${getAccountLabel(c.accountId)}${c.notes ? ' · ' + c.notes : ''}</div>
           </div>
           <div style="text-align:right;flex-shrink:0;">
             <div style="font-size:16px;font-weight:700;color:var(--global);">€${fmt(c.amount)}</div>
@@ -12269,7 +12881,7 @@ function checkPendingContributions() {
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
         <div>
           <div style="font-weight:600;font-size:13px;">${inv ? inv.name : '?'}</div>
-          <div style="font-size:11px;color:var(--muted);">${CONTRIB_CYCLE_LABELS[c.cycle]} · vencía ${fmtDate2(c.nextDate)}</div>
+          <div style="font-size:11px;color:var(--muted);">${CONTRIB_CYCLE_LABELS[c.cycle]} · ${getAccountLabel(c.accountId)} · vencía ${fmtDate2(c.nextDate)}</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-weight:700;color:var(--global);">€${fmt(c.amount)}</span>
@@ -13442,6 +14054,7 @@ function runSimulator() {
   const c = getChartColors();
   simChartInstance = new Chart(ctx, {
     type: 'bar',
+    plugins: [glassStackPlugin],
     data: {
       labels,
       datasets: [
@@ -13449,6 +14062,7 @@ function runSimulator() {
           label: 'Aportado',
           data: sampled.map(p => p.contributed),
           backgroundColor: c.accent2.replace('0.8)', '0.6)'),
+          glassColor: glassHex(c.accent2),
           stack: 'a',
           order: 2
         },
@@ -13456,6 +14070,7 @@ function runSimulator() {
           label: 'Rendimiento',
           data: sampled.map(p => Math.max(0, p.gains)),
           backgroundColor: c.accent.replace('0.9)', '0.75)'),
+          glassColor: glassHex(c.accent),
           stack: 'a',
           order: 2
         },
@@ -13676,8 +14291,8 @@ function renderInvestDonut() {
       labels: sorted.map(i => i.name),
       datasets: [{
         data: sorted.map(i => i.units * i.currentPrice),
-        backgroundColor: c.donut,
-        borderWidth: 0,
+        ...GLASS_ARC,
+        backgroundColor: glassArcFill(c.donut),
         hoverOffset: 8
       }]
     },
@@ -13758,10 +14373,11 @@ function renderInvestBarChart() {
     data: {
       labels: bars.map(b => b.label),
       datasets: [
-        { label: 'Invertido',    data: bars.map(b => b.invested), backgroundColor: c.accent2.replace('0.8)', '0.55)'), borderRadius: 6 },
-        { label: 'Valor actual', data: bars.map(b => b.current),  backgroundColor: c.accent.replace('0.9)', '0.7)'),  borderRadius: 6 }
+        { label: 'Invertido',    data: bars.map(b => b.invested), backgroundColor: c.accent2.replace('0.8)', '0.55)'), glassColor: glassHex(c.accent2) },
+        { label: 'Valor actual', data: bars.map(b => b.current),  backgroundColor: c.accent.replace('0.9)', '0.7)'),  glassColor: glassHex(c.accent) }
       ]
     },
+    plugins: [glassStackPlugin],
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: {
@@ -13820,6 +14436,7 @@ function getName(person) {
 }
 
 function applyNames() {
+  applyProfileColors();
   const m = getName('mario');
   const mi = getName('miri');
   // Section titles
@@ -14180,11 +14797,71 @@ function renderSettingsProfiles() {
   if (miriGroup) miriGroup.style.display = miriActive ? '' : 'none';
 }
 
+// ===== PROFILE COLOURS =====
+const PC_PALETTE = ['#60c8f5','#2dd4bf','#4ade80','#a3e635','#fbbf24','#fb923c','#f87171','#f472b6','#c084fc','#818cf8'];
+function pcHslToHex(h, s, l) {
+  const a = s * Math.min(l, 1 - l);
+  const f = n => { const k = (n + h / 30) % 12; const c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(255 * c).toString(16).padStart(2, '0'); };
+  return '#' + f(0) + f(8) + f(4);
+}
+// Keep colour readable on the dark background: lightness at least 0.5
+function pcNormalize(hex) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return null;
+  const c = gcHexToHsl(hex);
+  const l = Math.max(c.l, 0.5);
+  return l === c.l ? hex.toLowerCase() : pcHslToHex(c.h, c.s, l);
+}
+function pcRgb(hex) { return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(','); }
+function applyProfileColors() {
+  const pcs = (typeof state !== 'undefined' && state && state.profileColors) || {};
+  ['mario', 'miri'].forEach(p => {
+    const c = pcNormalize(pcs[p]);
+    if (c) {
+      document.body.style.setProperty('--' + p, c);
+      document.body.style.setProperty('--' + p + '-rgb', pcRgb(c));
+    } else {
+      document.body.style.removeProperty('--' + p);
+      document.body.style.removeProperty('--' + p + '-rgb');
+    }
+  });
+}
+function setProfileColor(person, hex) {
+  if (!state.profileColors) state.profileColors = { mario: null, miri: null };
+  state.profileColors[person] = hex ? pcNormalize(hex) : null;
+  saveState();
+  applyProfileColors();
+  renderProfileColorPickers();
+  try { renderGlobalPatrimonyChart(); } catch (e) {}
+  try { if (typeof renderAll === 'function') renderAll(); } catch (e) {}
+}
+function pcEffective(person) { return pcNormalize((state.profileColors || {})[person]) || gcProfileColor(person); }
+function renderProfileColorPickers() {
+  const box = document.getElementById('settings-colors-section');
+  if (!box) return;
+  const people = ['mario', 'miri'].filter(p => isProfileActive(p));
+  let html = '';
+  people.forEach(p => {
+    const cur = (state.profileColors || {})[p] || null;
+    const eff = pcEffective(p);
+    html += `<div class="pc-block"><div class="pc-head"><span style="color:var(--${p})">${String(getName(p)).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';')}</span>
+      <button class="pc-reset" onclick="setProfileColor('${p}', null)"${cur ? '' : ' disabled style="opacity:.4"'}>Restablecer</button></div>
+      <div class="pc-swatches">${PC_PALETTE.map(c => `<button class="pc-sw${cur && pcNormalize(cur) === c ? ' sel' : ''}" style="background:${c}" onclick="setProfileColor('${p}','${c}')" aria-label="${c}"></button>`).join('')}
+      <input class="pc-free" type="color" value="${eff.length === 7 ? eff : '#60c8f5'}" onchange="setProfileColor('${p}', this.value)" title="Color libre"></div></div>`;
+  });
+  if (people.length === 2) {
+    const a = gcHexToHsl(pcEffective('mario')), b = gcHexToHsl(pcEffective('miri'));
+    const dh = Math.min(Math.abs(a.h - b.h), 360 - Math.abs(a.h - b.h));
+    if (dh < 20 && Math.abs(a.l - b.l) < 0.15) html += '<div class="pc-warn">⚠️ Los dos colores son muy parecidos; cuesta distinguir los perfiles.</div>';
+  }
+  box.innerHTML = html;
+}
+
 function openSettings() {
   document.getElementById('settings-name-mario').value = getName('mario');
   document.getElementById('settings-name-miri').value  = getName('miri');
   renderCategoryChips();
   renderSettingsProfiles();
+  renderProfileColorPickers();
   updateThemeButtons(localStorage.getItem('finanzas_theme') || 'aurora');
   renderNotifToggles();
   document.getElementById('modalSettings').classList.add('open');
@@ -14279,6 +14956,7 @@ function executeDeleteProfile(person) {
   if (!Array.isArray(state.contributions))   state.contributions = [];
   if (!state.goals) state.goals = { mario: null, miri: null, global: null };
   if (!state.activeProfiles) state.activeProfiles = { mario: true, miri: true };
+  if (state.profileColors) state.profileColors[person] = null;
 
   const delAccIds = new Set(state.accounts[person].map(a => a.id));
 
@@ -15276,7 +15954,11 @@ function exportExcel() {
 
   // ---- GENERATE & SHARE ----
   const date     = new Date().toISOString().split('T')[0];
-  const fileName = `finanzas-${date}.xlsx`;
+  deliverXlsx(wb, `finanzas-${date}.xlsx`, 'Finanzas Excel', 'Excel listo para guardar ✓');
+}
+
+// Entrega un libro de SheetJS según la plataforma: hoja nativa en el APK; compartir o descarga en navegador/iPhone.
+function deliverXlsx(wb, fileName, shareTitle, okMsg) {
   const wbOut    = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
   const blob     = new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const file     = new File([blob], fileName, { type: blob.type });
@@ -15285,8 +15967,8 @@ function exportExcel() {
     let canShare = false;
     try { canShare = navigator.canShare({ files: [file] }); } catch(e) {}
     if (canShare) {
-      navigator.share({ files: [file], title: 'Finanzas Excel' })
-        .then(() => showToast('Excel listo para guardar ✓', 'success'))
+      navigator.share({ files: [file], title: shareTitle })
+        .then(() => showToast(okMsg, 'success'))
         .catch(() => showToast('Compartir cancelado', ''));
       return;
     }
@@ -15647,10 +16329,11 @@ function renderInOutChart(person) {
     data: {
       labels: months.map(m => m.label),
       datasets: [
-        { label: 'Ingresos', data: incomeData,  backgroundColor: c.income,  borderRadius: 6 },
-        { label: 'Gastos',   data: expenseData, backgroundColor: c.expense, borderRadius: 6 }
+        { label: 'Ingresos', data: incomeData,  backgroundColor: c.income,  glassColor: glassHex(c.income) },
+        { label: 'Gastos',   data: expenseData, backgroundColor: c.expense, glassColor: glassHex(c.expense) }
       ]
     },
+    plugins: [glassStackPlugin],
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: { legend: { labels: { boxWidth: 10, padding: 12 } } },
@@ -15957,7 +16640,7 @@ function renderAccDistChart(person) {
       const firstDate = getAccountFirstActivityDate(acc);
       return {
         label: acc.name,
-        color: barSafeColor(acc.color || ACCOUNT_COLORS[i % ACCOUNT_COLORS.length]),
+        color: glassBarBase(acc.color || ACCOUNT_COLORS[i % ACCOUNT_COLORS.length]),
         data: years.map(y => {
           const isCurrentYear = y === currentYear;
           const key = isCurrentYear ? currentKey : `${y}-12`;
@@ -15984,12 +16667,14 @@ function renderAccDistChart(person) {
         datasets: series.map(s => ({
           label: s.label,
           data: s.data,
-          backgroundColor: s.color + 'cc',
-          borderColor: s.color,
+          backgroundColor: 'transparent',
           borderWidth: 0,
-          hoverBackgroundColor: s.color,
+          hoverBackgroundColor: 'transparent',
+          glassColor: s.color,
+          barPercentage: 0.8,
         }))
       },
+      plugins: [glassStackPlugin],
       options: {
         responsive: true, maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
@@ -16011,7 +16696,7 @@ function renderAccDistChart(person) {
     if (legEl) {
       legEl.innerHTML = series.map(s => `
         <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);">
-          <div style="width:10px;height:10px;border-radius:3px;background:${s.color};flex-shrink:0;"></div>
+          <div style="width:10px;height:10px;border-radius:3px;background:${glassSwatchCss(s.color)};flex-shrink:0;"></div>
           <span>${s.label}</span>
         </div>`).join('');
     }
@@ -16038,7 +16723,7 @@ function renderAccDistChart(person) {
     const firstDate = getAccountFirstActivityDate(acc);
     return {
       label: acc.name,
-      color: barSafeColor(acc.color || ACCOUNT_COLORS[i % ACCOUNT_COLORS.length]),
+      color: glassBarBase(acc.color || ACCOUNT_COLORS[i % ACCOUNT_COLORS.length]),
       data: months.map(m => {
         if (m.key > currentKey) return null;
         const monthEnd = m.key + '-31';
@@ -16067,12 +16752,14 @@ function renderAccDistChart(person) {
       datasets: series.map(s => ({
         label: s.label,
         data: s.data,
-        backgroundColor: s.color + 'cc',
-        borderColor: s.color,
+        backgroundColor: 'transparent',
         borderWidth: 0,
-        hoverBackgroundColor: s.color,
+        hoverBackgroundColor: 'transparent',
+        glassColor: s.color,
+        barPercentage: 0.8,
       }))
     },
+    plugins: [glassStackPlugin],
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
@@ -16093,7 +16780,7 @@ function renderAccDistChart(person) {
   if (legEl) {
     legEl.innerHTML = series.map(s => `
       <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);">
-        <div style="width:10px;height:10px;border-radius:3px;background:${s.color};flex-shrink:0;"></div>
+        <div style="width:10px;height:10px;border-radius:3px;background:${glassSwatchCss(s.color)};flex-shrink:0;"></div>
         <span>${s.label}</span>
       </div>`).join('');
   }
@@ -16207,7 +16894,7 @@ function renderCatChart(person, kind) {
     type: 'doughnut',
     data: {
       labels: sorted.map(e => e[0]),
-      datasets: [{ data: sorted.map(e => e[1]), backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }]
+      datasets: [{ data: sorted.map(e => e[1]), ...GLASS_ARC, backgroundColor: glassArcFill(colors), hoverOffset: 6 }]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
@@ -16433,18 +17120,17 @@ function calcCompound() {
           label: 'Aportado',
           data: sampledContributed,
           backgroundColor: 'rgba(99,102,241,0.6)',
-          borderRadius: 3,
-          borderSkipped: false,
+          glassColor: '#6366f1',
         },
         {
           label: 'Intereses',
           data: sampledInterests,
           backgroundColor: 'rgba(52,211,153,0.7)',
-          borderRadius: 3,
-          borderSkipped: false,
+          glassColor: '#34d399',
         }
       ]
     },
+    plugins: [glassStackPlugin],
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
